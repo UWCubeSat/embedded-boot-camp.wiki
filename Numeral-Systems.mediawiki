@@ -1,0 +1,83 @@
+The first and most important numeral system to understand as a programmer is binary, or base-2. Binary is the fundamental language of digital systems because it conveniently represents the logical states '''true''' or '''false'''. Binary numbers use the symbols '''0''' and '''1''' to represent individual binary digits, or bits. Binary numbers are also commonly subdivided into two other groupings: the nibble (four bits) and the byte (eight bits, or two nibbles). Bits in the binary numeral system have power-of-2 weights. For example, take an ''n''-bit binary number which has the following positional weights:
+{| class="wikitable" style="text-align:center;"
+! scope="row"| Index (Position)
+| ''n''
+| ...
+| 3
+| 2
+| 1
+| 0
+|-
+! scope="row"| Weight (in decimal)
+| 2<sup>n</sup>
+| ...
+| 2<sup>3</sup> = 8
+| 2<sup>2</sup> = 4
+| 2<sup>1</sup> = 2
+| 2<sup>0</sup> = 1
+|}
+To convert from Binary to Decimal, simply take the sum of every bit multiplied by its positional weight. Since bits are always either '''1''' or '''0''', that positional weight is either part of the sum, or it isn't!
+
+Counting in binary works exactly like it does in decimal; in fact, this is true for all of the numeral systems described in this section. When we run out of symbols to represent a digit, we add a new digit and start back over from the first symbol. Assuming only positive integers, it looks something like this:
+{| class="wikitable" style="text-align:center;"
+! scope="row"| Binary
+| 000
+| 001
+| 010
+| 011
+| 100
+| 101
+| 110
+| 111
+| 1000
+|-
+! scope="row"| Decimal
+| 0
+| 1
+| 2
+| 3
+| 4
+| 5
+| 6
+| 7
+| 8
+|}
+
+So, we can represent arbitrary, positive decimal integers with binary. Pretty cool! "What about negative numbers?" you might ask. In modern computing, the dominant system used to represent signed integers in binary is called [https://en.wikipedia.org/wiki/Two%27s_complement two's complement]. Two's complement prevailed over other systems like [https://en.wikipedia.org/wiki/Signed_number_representations#Sign%E2%80%93magnitude signed-magnitude] and [https://en.wikipedia.org/wiki/Ones%27_complement ones' complement] because it has a few particularly useful mathematical properties. First, two's complement has exactly one representation of 0. Second, addition and subtraction over both positive and negative binary numbers represented in two's complement behave how one would expect, unlike in ones' complement and sign-magnitude. As an added bonus, we can use a neat trick to negate any two's complement binary number. In two's complement, the '''most significant bit''' (MSB), or left-most bit, is reserved for the sign of the number.
+Now that I've outlined the basics of two's complement, let's look at an example. Say we have three  bits with which to represent a number, reserving the bit in position two (the third bit from the right) for the sign. In two's complement, we can represent all the numbers between -4 and 3 (including 0):
+
+{| class="wikitable" style="text-align:center;"
+! scope="row"| Binary (3-bit)
+| 000
+| 001
+| 010
+| 011
+| 100
+| 101
+| 110
+| 111
+|-
+! scope="row"| Decimal (signed)
+| 0
+| 1
+| 2
+| 3
+| -4
+| -3
+| -2
+| -1
+|-
+! scope="row"| Decimal (unsigned)
+| 0
+| 1
+| 2
+| 3
+| 4
+| 5
+| 6
+| 7
+|}
+
+Notice that there is an "overflow" behavior when we reach the largest positive number we can represent. Somewhat confusingly, this means that in the two's complement system, the largest positive number and the largest negative number are effectively adjacent on the number line! For this reason, programmers must be cognizant of the range of values they expect a variable to store so that their programs don't have any undesired overflow/underflow errors during calculations. We'll touch on data types with different widths and signedness in a later section.
+
+That's all for binary! The next two numeral systems are effectively more concise ways to represent binary numbers; as such, the rules of two's complement will still apply when we're dealing with signed numbers.
